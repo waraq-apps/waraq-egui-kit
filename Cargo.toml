@@ -1,0 +1,37 @@
+[package]
+name = "waraq-egui-kit"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+description = "Shared egui look for the Waraq apps: theme, fonts, About block, apps list, open-file argument"
+repository = "https://github.com/waraq-apps/waraq-egui-kit"
+include = ["src/**", "assets/**", "tokens/**", "README.md", "Cargo.toml"]
+
+[features]
+default = []
+# Test-only: renders the snapshot gallery with a software GPU and writes PNGs.
+snapshots = ["dep:egui_kittest", "dep:image"]
+
+[dependencies]
+egui = { version = "0.37", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+egui_kittest = { version = "0.37", default-features = false, features = ["wgpu", "snapshot"], optional = true }
+image = { version = "0.25", default-features = false, features = ["png"], optional = true }
+
+[dev-dependencies]
+egui = { version = "0.37", default-features = false, features = ["default_fonts"] }
+tempfile = "3"
+
+# The Waraq apps build with an egui fork whose text layer shapes and reorders Arabic. The kit's
+# own tests must compile against that same fork, so this patch mirrors the one in the apps'
+# workspaces. It only applies when the kit is the root package.
+[patch.crates-io]
+ecolor = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+emath = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+epaint = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+egui = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }

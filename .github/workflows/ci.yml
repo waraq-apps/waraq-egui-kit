@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Software Vulkan (snapshots)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libvulkan1
+
+      - name: Test (unit and integration)
+        run: cargo test --all-targets
+      - name: Doc tests
+        run: cargo test --doc
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Snapshot gallery (Linux, software GPU)
+        if: runner.os == 'Linux'
+        env:
+          WARAQ_SNAPSHOT_DIR: ${{ github.workspace }}/snapshots
+        run: cargo test --features snapshots --test snapshots -- --nocapture
+      - name: Upload snapshot PNGs
+        if: runner.os == 'Linux' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kit-snapshots
+          path: snapshots/*.png
+          if-no-files-found: warn

@@ -1,0 +1,347 @@
+{
+ "version": "0.1",
+ "date": "2026-12-07",
+ "source": "Waraq Design System/tokens.json + shared/waraq-components.css",
+ "units": "egui points (= CSS px at 100%)",
+ "color": {
+  "light": {
+   "bg": "#f5f5f5",
+   "panel": "#ffffff",
+   "line": "#e1e1e1",
+   "line_strong": "#8f8f8f",
+   "ink": "#2c2c2c",
+   "mute": "#5e5e5e",
+   "brand": "#d31510",
+   "brand_hover": "#b9120e",
+   "brand_ink": "#ffffff",
+   "hover": "#ebebeb",
+   "viewer": "#e6e6e6",
+   "accent": "#8f8f8f",
+   "accent_text": "#464646",
+   "blue": "#1473e6",
+   "blue_ink": "#ffffff",
+   "blue_hover": "#0d66d0",
+   "danger": "#b3191f",
+   "success": "#1e6b3a",
+   "success_bg": "#e1f2e6",
+   "warn": "#8a5a00",
+   "warn_bg": "#fbefd0",
+   "info": "#0d66d0",
+   "info_bg": "#e3eefb",
+   "header": "#f5f5f5",
+   "focus": "#1473e6",
+   "toast_bg": "#2c2c2c",
+   "toast_ink": "#ffffff",
+   "scrim": "rgba(0,0,0,.5)",
+   "viewer_grey": "#525659"
+  },
+  "dark": {
+   "bg": "#0f1219",
+   "panel": "#171b26",
+   "line": "#262c3a",
+   "line_strong": "#76809a",
+   "ink": "#e6e9f2",
+   "mute": "#a3abc0",
+   "brand": "#d31510",
+   "brand_hover": "#e0302b",
+   "brand_ink": "#ffffff",
+   "hover": "#212736",
+   "viewer": "#0a0d13",
+   "accent": "#76809a",
+   "accent_text": "#c4cada",
+   "blue": "#1473e6",
+   "blue_ink": "#ffffff",
+   "blue_hover": "#2680eb",
+   "danger": "#ff7b72",
+   "success": "#7fd49a",
+   "success_bg": "#173326",
+   "warn": "#e0b04a",
+   "warn_bg": "#33291a",
+   "info": "#6cb0f7",
+   "info_bg": "#16283f",
+   "header": "#0f1219",
+   "focus": "#5aa9fa",
+   "toast_bg": "#e6e9f2",
+   "toast_ink": "#0f1219",
+   "scrim": "rgba(3,5,10,.7)",
+   "viewer_grey": "#2f3236"
+  }
+ },
+ "spacing": {
+  "s-1": 4,
+  "s-2": 8,
+  "s-3": 12,
+  "s-4": 16,
+  "s-5": 24,
+  "s-6": 32,
+  "s-7": 48
+ },
+ "radius": {
+  "r-xs": 3,
+  "r-sm": 6,
+  "r-md": 8,
+  "r-lg": 12,
+  "r-xl": 16,
+  "r-pill": 999
+ },
+ "motion_ms": {
+  "fast": 120,
+  "base": 200,
+  "slow": 320
+ },
+ "fonts": {
+  "latin": {
+   "family": "Inter",
+   "files": [
+    "Inter-Regular.ttf",
+    "Inter-Medium.ttf",
+    "Inter-SemiBold.ttf",
+    "Inter-Bold.ttf"
+   ],
+   "size_scale": 0.95
+  },
+  "arabic": {
+   "family": "IBM Plex Sans Arabic",
+   "files": [
+    "IBMPlexSansArabic-400.ttf",
+    "IBMPlexSansArabic-500.ttf",
+    "IBMPlexSansArabic-700.ttf"
+   ],
+   "size_scale": 1.0
+  },
+  "folder": "Waraq Design System/shared/fonts"
+ },
+ "text_size": {
+  "t-xs": 11,
+  "t-sm": 12,
+  "t-base": 13.5,
+  "t-md": 14,
+  "t-lg": 16,
+  "t-xl": 21,
+  "t-2xl": 30,
+  "t-3xl": 40
+ },
+ "text_style": {
+  "Small": {
+   "size": 12,
+   "weight": 400
+  },
+  "Body": {
+   "size": 13.5,
+   "weight": 400
+  },
+  "Button": {
+   "size": 14,
+   "weight": 500
+  },
+  "Heading": {
+   "size": 21,
+   "weight": 600
+  },
+  "Title": {
+   "size": 30,
+   "weight": 600
+  },
+  "Monospace": {
+   "size": 13,
+   "weight": 400
+  }
+ },
+ "egui_style": {
+  "item_spacing": [
+   8,
+   8
+  ],
+  "button_padding": [
+   16,
+   6
+  ],
+  "interact_size_h": 32,
+  "window_margin": 16,
+  "menu_margin": 8,
+  "indent": 16,
+  "scroll_bar_width": 10,
+  "stroke_width": 1,
+  "focus_stroke_width": 2
+ },
+ "button": {
+  "height": 32,
+  "padding_x": 16,
+  "radius": 6,
+  "border": "line_strong",
+  "default": {
+   "fill": "panel",
+   "text": "ink",
+   "hover_fill": "hover"
+  },
+  "primary": {
+   "fill": "blue",
+   "text": "blue_ink",
+   "hover_fill": "blue_hover",
+   "border": "blue"
+  },
+  "danger": {
+   "fill": "danger",
+   "text": "#ffffff",
+   "dark_text": "#0f1219"
+  },
+  "quiet": {
+   "fill": "transparent",
+   "border": "transparent",
+   "hover_fill": "hover"
+  },
+  "disabled_opacity": 0.45,
+  "icon_button_size": 32
+ },
+ "tab": {
+  "padding": [
+   16,
+   12
+  ],
+  "text": "mute",
+  "selected_text": "ink",
+  "selected_underline": "blue",
+  "underline_h": 2,
+  "weight": 500,
+  "size": 14
+ },
+ "ribbon": {
+  "tabs_bg": "header",
+  "tabs_border_bottom": "line",
+  "tab_padding": [
+   16,
+   8
+  ],
+  "tab_selected_underline": "blue",
+  "file_tab": {
+   "fill": "hover",
+   "weight": 700
+  },
+  "body_bg": "panel",
+  "body_padding": [
+   12,
+   8
+  ],
+  "big_button": {
+   "icon": 32,
+   "label": 12,
+   "height": 68,
+   "min_width": 56
+  },
+  "small_button": {
+   "icon": 16,
+   "height": 24
+  },
+  "group_separator": "line",
+  "group_label": {
+   "size": 11,
+   "color": "mute",
+   "position": "bottom"
+  }
+ },
+ "layout": {
+  "menubar_h": 34,
+  "toolbar_min_h": 46,
+  "header_h": 46,
+  "rail_w": 52,
+  "side_w": 188,
+  "side_w_titles": 268,
+  "panel_w": 300,
+  "modal_w": 460,
+  "modal_w_wide": 680,
+  "modal_w_lessons": 1180
+ },
+ "about": {
+  "width": 460,
+  "order": [
+   "app_icon_96",
+   "name_in_ui_language_21_semibold",
+   "version_mono_12_mute",
+   "one_line_description_14",
+   "credit_line",
+   "copyright_line_12_mute",
+   "licence_links_row (Open-source licences, Privacy, waraqapps.com)",
+   "fork_attribution_row",
+   "close_primary"
+  ],
+  "align": "center",
+  "gap": 12,
+  "padding": 24,
+  "radius": 12,
+  "credit": {
+   "en": "Aaref Aburowais, Waraq Smart Solutions",
+   "ar": "عارف أبورويس، شركة ورق للحلول الذكية"
+  },
+  "copyright": {
+   "en": "© 2026 Aaref Aburowais, Waraq Smart Solutions",
+   "ar": "© 2026 عارف أبورويس، شركة ورق للحلول الذكية"
+  }
+ },
+ "apps_list": {
+  "title": {
+   "en": "Waraq apps",
+   "ar": "برامج ورق"
+  },
+  "row_height": 56,
+  "icon": 32,
+  "gap": 12,
+  "padding": [
+   12,
+   8
+  ],
+  "radius": 8,
+  "hover_fill": "hover",
+  "row": [
+   "icon",
+   "name (14 semibold) over category (12 mute)",
+   "status chip or Open / Get button at the end"
+  ],
+  "order": [
+   "pdf",
+   "write",
+   "sheets",
+   "slides",
+   "mail",
+   "meet",
+   "hub"
+  ],
+  "footer": "link to waraqapps.com"
+ },
+ "apps": [
+  {
+   "id": "pdf",
+   "name_en": "PDFWaraq",
+   "name_ar": "وثائق ورق"
+  },
+  {
+   "id": "write",
+   "name_en": "WriteWaraq",
+   "name_ar": "مستندات ورق"
+  },
+  {
+   "id": "sheets",
+   "name_en": "SheetsWaraq",
+   "name_ar": "جداول ورق"
+  },
+  {
+   "id": "slides",
+   "name_en": "SlidesWaraq",
+   "name_ar": "عروض ورق"
+  },
+  {
+   "id": "mail",
+   "name_en": "MailWaraq",
+   "name_ar": "بريد ورق"
+  },
+  {
+   "id": "meet",
+   "name_en": "MeetWaraq",
+   "name_ar": "اجتماعات ورق"
+  },
+  {
+   "id": "hub",
+   "name_en": "HubWaraq",
+   "name_ar": "مركز ورق"
+  }
+ ]
+}
