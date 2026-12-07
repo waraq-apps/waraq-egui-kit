@@ -100,7 +100,7 @@ impl About<'_> {
     /// The block as a centred modal window with a dimmed backdrop. Returns the outcome; the caller
     /// sets its `open` flag to false when `close` is true (Escape closes it too).
     pub fn show_modal(&self, ctx: &Context) -> AboutOutcome {
-        let dark = ctx.style().visuals.dark_mode;
+        let dark = ctx.global_style().visuals.dark_mode;
         let t = Tokens::get(dark);
         let screen: Rect = ctx.content_rect();
         Area::new(Id::new("waraq-about-scrim")).order(Order::Foreground).fixed_pos(screen.min).show(ctx, |ui| {

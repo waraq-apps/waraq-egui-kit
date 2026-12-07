@@ -119,7 +119,7 @@ pub fn style(dark: bool) -> Style {
 
 /// Set both themes' styles from the tokens, keeping the current text direction.
 fn set_styles(ctx: &Context) {
-    let rtl = ctx.style().right_to_left;
+    let rtl = ctx.global_style().right_to_left;
     for theme in [Theme::Light, Theme::Dark] {
         let mut s = style(theme == Theme::Dark);
         s.right_to_left = rtl;

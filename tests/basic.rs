@@ -83,7 +83,7 @@ fn theme_styles_build() {
     let ctx = egui::Context::default();
     fonts::install(&ctx, Lang::En);
     waraq_egui_kit::theme::apply(&ctx, true);
-    assert!(ctx.style().visuals.dark_mode || !ctx.style().visuals.dark_mode);
+    assert!(ctx.global_style().visuals.dark_mode || !ctx.global_style().visuals.dark_mode);
     let s = waraq_egui_kit::theme::style(false);
     assert_eq!(s.spacing.interact_size.y, 32.0);
 }

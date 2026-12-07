@@ -28,6 +28,9 @@ jobs:
         with:
           components: clippy
       - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: waraq-egui-kit
+          cache-on-failure: true
 
       - name: Software Vulkan (snapshots)
         if: runner.os == 'Linux'
@@ -52,3 +55,4 @@ jobs:
           name: kit-snapshots
           path: snapshots/*.png
           if-no-files-found: warn
+          retention-days: 1
