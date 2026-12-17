@@ -66,7 +66,7 @@ Default: fill `panel`, hover `hover`. Primary: fill and border `blue`, text `blu
 2. Name in the UI language, 21 semibold
 3. Version, 12 `mute`
 4. One line saying what the app does
-5. Credit: "Aaref Aburowais, Waraq Smart Solutions" / "عارف أبورويس، شركة ورق للحلول الذكية"
+5. Credit: "Aaref Aburowais, Waraq Software" / "عارف أبورويس، ورق للبرمجيات"
 6. Copyright, 12 `mute`
 7. Links: Open-source licences · Privacy · waraqapps.com
 8. For forks: "Based on <original project>", with its licence text one click away. Keep the original copyright and licence notices.
