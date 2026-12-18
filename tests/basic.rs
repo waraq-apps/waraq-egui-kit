@@ -52,7 +52,7 @@ fn apps_list_order_and_names() {
     let ids: Vec<&str> = a.iter().map(|x| x.id).collect();
     assert_eq!(ids, ["pdf", "write", "sheets", "slides", "mail", "meet", "hub"]);
     assert_eq!(a[1].name_en, "WriteWaraq");
-    assert_eq!(a[1].name_ar, "مستندات ورق");
+    assert_eq!(a[1].name_ar, "كتابة ورق");
     assert_eq!(a[6].name_ar, "مركز ورق");
 }
 

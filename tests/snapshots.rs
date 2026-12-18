@@ -18,11 +18,11 @@ fn out_dir() -> PathBuf {
 
 fn controls(ui: &mut Ui, lang: Lang) {
     waraq_egui_kit::lang::root(ui, lang, |ui| {
-        ui.heading(lang.pick("WriteWaraq", "مستندات ورق"));
+        ui.heading(lang.pick("WriteWaraq", "كتابة ورق"));
         ui.label(lang.pick("Mixed text: WriteWaraq 1.0", "نص مختلط: WriteWaraq 1.0"));
-        ui.label("مستندات ورق");
+        ui.label("كتابة ورق");
         ui.label("WriteWaraq 1.0");
-        ui.label("مستندات ورق WriteWaraq 1.0 جداول ورق");
+        ui.label("كتابة ورق WriteWaraq 1.0 جداول ورق");
         ui.small(lang.pick("Small text", "نص صغير"));
         ui.horizontal(|ui| {
             let _ = ui.button(lang.pick("Save as", "حفظ باسم"));
@@ -35,7 +35,7 @@ fn controls(ui: &mut Ui, lang: Lang) {
             let _ = widgets::tab(ui, false, lang.pick("Insert", "إدراج"));
             let _ = widgets::tab(ui, false, lang.pick("View", "عرض"));
         });
-        let mut text = String::from("مستندات ورق: النص العربي يجب أن يتصل ويترتب من اليمين إلى اليسار");
+        let mut text = String::from("كتابة ورق: النص العربي يجب أن يتصل ويترتب من اليمين إلى اليسار");
         ui.add(TextEdit::singleline(&mut text).desired_width(440.0));
         let mut latin = String::from("Plain English field 12345");
         ui.add(TextEdit::singleline(&mut latin).desired_width(440.0));
@@ -52,7 +52,7 @@ fn about_and_apps(ui: &mut Ui, lang: Lang) {
         let _ = About {
             lang,
             name_en: "WriteWaraq",
-            name_ar: "مستندات ورق",
+            name_ar: "كتابة ورق",
             version: "1.0.0",
             description: lang.pick("Write and edit documents", "اكتب المستندات وحرّرها"),
             mark: None,

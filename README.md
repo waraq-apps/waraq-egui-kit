@@ -1,6 +1,6 @@
 # waraq-egui-kit
 
-The shared egui look of the Waraq apps (PDFWaraq, WriteWaraq, SheetsWaraq, SlidesWaraq, MailWaraq, MeetWaraq, HubWaraq; Arabic: وثائق ورق، مستندات ورق، جداول ورق، عروض ورق، بريد ورق، اجتماعات ورق، مركز ورق). One crate, so every app looks the same and the design numbers live in one place.
+The shared egui look of the Waraq apps (PDFWaraq, WriteWaraq, SheetsWaraq, SlidesWaraq, MailWaraq, MeetWaraq, HubWaraq; Arabic: وثائق ورق، كتابة ورق، جداول ورق، عروض ورق، بريد ورق، اجتماعات ورق، مركز ورق). One crate, so every app looks the same and the design numbers live in one place.
 
 Design numbers (colours light and dark, spacing, radius, fonts and sizes, buttons, tabs, ribbon, About block, apps list) come from `tokens/waraq-egui-tokens.json`, embedded with `include_str!` and read with serde. Nothing is retyped in Rust. `tokens/DESIGN.md` is the design note the file belongs to.
 
@@ -60,7 +60,7 @@ What the kit adds for Arabic:
 - `theme::set_direction` (egui's `Style::right_to_left`: check boxes, submenus, scroll bars, title bars);
 - `lang::root` and `Lang::row_layout`/`column_layout` for apps without their own direction helper; the About block and the apps list mirror themselves.
 
-Verification: CI renders a gallery in light, dark, English and Arabic with a software GPU and uploads the PNGs (artifact `kit-snapshots`). Check them by eye before shipping an Arabic UI: «مستندات ورق», «حفظ باسم», mixed «WriteWaraq 1.0», and an Arabic text field.
+Verification: CI renders a gallery in light, dark, English and Arabic with a software GPU and uploads the PNGs (artifact `kit-snapshots`). Check them by eye before shipping an Arabic UI: «كتابة ورق», «حفظ باسم», mixed «WriteWaraq 1.0», and an Arabic text field.
 
 ## Fonts and licences
 
