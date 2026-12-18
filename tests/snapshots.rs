@@ -36,9 +36,11 @@ fn controls(ui: &mut Ui, lang: Lang) {
             let _ = widgets::tab(ui, false, lang.pick("View", "عرض"));
         });
         let mut text = String::from("كتابة ورق: النص العربي يجب أن يتصل ويترتب من اليمين إلى اليسار");
-        ui.add(TextEdit::singleline(&mut text).desired_width(440.0));
+        let name = ui.small(lang.pick("Arabic field", "حقل عربي"));
+        ui.add(TextEdit::singleline(&mut text).desired_width(440.0)).labelled_by(name.id);
         let mut latin = String::from("Plain English field 12345");
-        ui.add(TextEdit::singleline(&mut latin).desired_width(440.0));
+        let name = ui.small(lang.pick("English field", "حقل إنجليزي"));
+        ui.add(TextEdit::singleline(&mut latin).desired_width(440.0)).labelled_by(name.id);
         let mut on = true;
         ui.checkbox(&mut on, lang.pick("Keep a backup", "احتفظ بنسخة احتياطية"));
         ui.with_layout(Layout::top_down(Align::Min), |ui| {
@@ -87,7 +89,7 @@ fn render(name: &str, dark: bool, lang: Lang, size: egui::Vec2, draw: fn(&mut Ui
 
 #[test]
 fn snapshot_gallery() {
-    let s1 = vec2(520.0, 460.0);
+    let s1 = vec2(520.0, 520.0);
     let s2 = vec2(520.0, 860.0);
     for (dark, lang) in [(false, Lang::En), (true, Lang::En), (false, Lang::Ar), (true, Lang::Ar)] {
         let theme_name = if dark { "dark" } else { "light" };
