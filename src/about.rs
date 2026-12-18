@@ -103,12 +103,12 @@ impl About<'_> {
         let dark = ctx.global_style().visuals.dark_mode;
         let t = Tokens::get(dark);
         let screen: Rect = ctx.content_rect();
-        Area::new(Id::new("waraq-about-scrim")).order(Order::Foreground).fixed_pos(screen.min).show(ctx, |ui| {
+        Area::new(Id::unique("waraq-about-scrim")).order(Order::Foreground).fixed_pos(screen.min).show(ctx, |ui| {
             ui.painter().rect_filled(screen, 0.0, t.color.scrim);
             ui.allocate_rect(screen, Sense::click());
         });
         let mut out = AboutOutcome::default();
-        Area::new(Id::new("waraq-about"))
+        Area::new(Id::unique("waraq-about"))
             .order(Order::Tooltip)
             .anchor(Align2::CENTER_CENTER, Vec2::ZERO)
             .show(ctx, |ui| {
