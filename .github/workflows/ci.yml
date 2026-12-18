@@ -15,6 +15,12 @@ env:
   CARGO_INCREMENTAL: "0"
 
 jobs:
+  no-name:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/no-name.sh
+
   test:
     strategy:
       fail-fast: false
