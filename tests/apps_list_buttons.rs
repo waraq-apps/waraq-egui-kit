@@ -26,7 +26,7 @@ fn label_rows(lang: Lang, zoom: f32, status: Status, label: &str) -> Vec<usize> 
     // A few frames: the zoom factor and the fonts take effect after the first.
     for _ in 0..3 {
         let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(520.0, 700.0) / zoom)), ..Default::default() };
-        let out = ctx.run_ui(input, |ui| {
+        let mut out = ctx.run_ui(input, |ui| {
             let mut list = AppsList::new(lang, "write");
             for id in ["pdf", "sheets", "slides", "mail", "meet", "hub"] {
                 list = list.status(id, status);
@@ -35,6 +35,8 @@ fn label_rows(lang: Lang, zoom: f32, status: Status, label: &str) -> Vec<usize> 
         });
         rows.clear();
         out.shapes.iter().for_each(|s| collect(&s.shape, label, &mut rows));
+        // Nothing is painted here, so the texture uploads are dropped on purpose.
+        out.textures_delta.clear();
     }
     rows
 }
