@@ -6,7 +6,7 @@
 
 use std::collections::HashMap;
 
-use egui::{Align2, Button, Rect, Sense, Stroke, Ui, Vec2, load::SizedTexture, pos2, vec2};
+use egui::{Align2, Button, Rect, Sense, Stroke, TextWrapMode, Ui, Vec2, load::SizedTexture, pos2, vec2};
 
 use crate::{
     SITE_URL,
@@ -14,6 +14,9 @@ use crate::{
     lang::Lang,
     tokens::{AppName, Tokens},
 };
+
+/// The narrowest an Open or Get button is drawn.
+const ACTION_MIN_WIDTH: f32 = 64.0;
 
 /// One entry of the family, in display order.
 #[derive(Clone, Copy, Debug)]
@@ -181,7 +184,9 @@ impl<'a> AppsList<'a> {
                 ui.painter().text(c.center(), Align2::CENTER_CENTER, label, font(12.0, Weight::Medium), t.color.warn);
             } else {
                 let ts = size_of(ui, label, 14.0, Weight::Medium);
-                let bsize = vec2(ts.x + 2.0 * t.data.button.padding_x, t.data.button.height);
+                // The wider of the token's padding and the one the style lays the button out with.
+                let pad = t.data.button.padding_x.max(ui.spacing().button_padding.x);
+                let bsize = vec2((ts.x + 2.0 * pad).ceil().max(ACTION_MIN_WIDTH), t.data.button.height);
                 let b = if rtl {
                     Rect::from_min_size(pos2(inner.left(), cy - bsize.y / 2.0), bsize)
                 } else {
@@ -190,6 +195,8 @@ impl<'a> AppsList<'a> {
                 let r = ui.put(
                     b,
                     Button::new(rich(label, 14.0, Weight::Medium, t.color.ink))
+                        .wrap_mode(TextWrapMode::Extend)
+                        .min_size(bsize)
                         .stroke(Stroke::new(1.0, t.color.line_strong))
                         .corner_radius(t.corner("r-sm")),
                 );
